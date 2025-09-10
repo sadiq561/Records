@@ -1,0 +1,139 @@
+/* Center all content in the main container */
+.app-container {
+    min-height: 100vh;
+    background: #f8fafc;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    border: 1px solid black;
+    border-radius: 10px;
+    background-image: url('../../public/assets/background.jpg');
+}
+
+/* Modern button styling */
+button {
+    background: linear-gradient(90deg, #0ec3ec 0%, #60f2fa 100%);
+    color: #090909;
+    border: none;
+    border-radius: 8px;
+    padding: 0.75em 2em;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 2em 0.5em;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
+    transition: background 0.2s, transform 0.1s;
+}
+
+button:hover, button:focus {
+    background: linear-gradient(90deg, #1d4ed8 0%, #3b82f6 100%);
+    transform: translateY(-2px) scale(1.03);
+    outline: none;
+}
+
+/* Modern textbox (input) styling */
+input[type="text"], input[type="email"], input[type="password"], textarea {
+    padding: 0.75em 0.75em;
+    margin-left: 0.5em;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 1rem;
+    background: #fff;
+    color: #1e293b;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    margin-bottom: 1em;
+    box-shadow: 0 1px 4px rgba(16, 24, 40, 0.04);
+}
+
+input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus, textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px #60a5fa33;
+    outline: none;
+}
+
+/* Optional: Style labels for better appearance */
+label {
+    font-size: 1rem;
+    color: #334155;
+    margin-bottom: 0.5em;
+    display: block;
+    font-weight: 500;
+}
+
+.header {
+    font-weight: 800;
+    color: #1e293b;
+}
+
+.details-content, .details{
+    padding: 5px;
+    border: 0.2px solid rgb(198, 197, 197);
+    margin: 1em;
+    border-radius: 5px;
+    .values {
+        white-space: pre-wrap; 
+        word-wrap: break-word;
+        border: none
+    }
+}
+
+.hidden {
+    display: none;
+}
+
+.add-details-container, .get-details-container, .clear-details-container{
+    margin-top: 4em;
+    margin-left: 0.5em;
+    height: 300px;
+    overflow: auto;
+}
+
+.buttons {
+    top: 23em;
+    position: absolute;
+}
+
+.record-image {
+    width: 300px;
+    height: auto;
+    cursor: pointer;
+}
+
+.fullscreen-overlay {
+    position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      display: flex;
+      align-Items: center;
+      justify-Content: center;
+      z-index: 1000;
+      cursor: zoom-out;
+      .fullscreen-image {
+        max-width: 90%;
+        max-height: 90%;
+        border-radius: 8px;
+        object-fit: contain;
+        position: absolute;
+      }
+}
+
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 16px 0;
+}
+.spinner {
+  border: 4px solid #eee;
+  border-top: 4px solid #0ec3ec;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 8px;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg);}
+  100% { transform: rotate(360deg);}
+}
