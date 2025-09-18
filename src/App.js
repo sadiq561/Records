@@ -1,10 +1,10 @@
 import { useState } from "react";
-import AddDetails from './components/AddDetails';
-import GetDetails from './components/GetDetails';
-import ClearDetails from './components/ClearDetails';
+import Admin from './components/Admin';
+import Guest from './components/Guest';
 import './styles/styles.css';
 import { initializeApp } from "firebase/app";
 import { getDatabase } from "firebase/database";
+import { FaHome } from "react-icons/fa";
 
 const firebaseConfig = {
   apiKey: "AIzaSyB6i0y-pnxZDqz6NRlOG1tLe7sWNKTFFtA",
@@ -18,50 +18,54 @@ const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 
 function App() {
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [isGuest, setIsGuest] = useState(false); 
+  const [home, setHome] = useState(false);
 
-  const [addDetails, setAddDetails] = useState(false);
-  const [getDetails, setGetDetails] = useState(false);
-  const [clear, setClear] = useState(false); 
-
-  const toggleDetails = (isAddDetails) => {
-    if (isAddDetails) {
-      setAddDetails(!addDetails);
-      if (getDetails) setGetDetails(false);
-    } else {
-      const details = document.querySelector('.details');
-      const form = document.querySelector('.get-details-form');
-      if(details && !details?.classList.contains('hidden')){
-        details.classList.add('hidden');
-        form?.classList.remove('hidden');
-      } else {
-        setGetDetails(!getDetails);
+  const togglelogin = (admin) => {
+    if (admin) {
+      const passcode = prompt('Enter passcode to clear all data:');
+      if (passcode !== 'Shahzaib@6254') { 
+        alert('Incorrect passcode');
+        return;
       }
-      if (addDetails) setAddDetails(false);
+      setIsAdmin(!isAdmin);
+    } else {
+      setIsGuest(!isGuest);
     }
-    setClear(false);
+    const loginButtons = document.querySelector('.login-buttons');
+    const welcomeHeader = document.querySelector('.welcome-header');
+    if(loginButtons){
+      loginButtons.classList.add('hidden');
+      welcomeHeader.classList.add('hidden');
+    }
+    setHome(true);
   }
 
-  const clearData = async () => {
-    const passcode = prompt('Enter passcode to clear all data:');
-    if (passcode !== '6254') { 
-      alert('Incorrect passcode');
-      return;
+  const goToHome = () => {
+    setIsAdmin(false);
+    setIsGuest(false);
+    const loginButtons = document.querySelector('.login-buttons');
+    const welcomeHeader = document.querySelector('.welcome-header');
+    if(loginButtons){
+      loginButtons.classList.remove('hidden');
+      welcomeHeader.classList.remove('hidden');
     }
-    setClear(!clear);
-    setAddDetails(false);
-    setGetDetails(false);
+    setHome(false);
   }
 
   return (
     <div className="app-container">
-      <div className="buttons">
-        <button onClick={() => toggleDetails(true)}>Add</button>
-        <button onClick={() => toggleDetails(false)}>Get</button>
-        <button onClick={() => clearData()}>Clear</button>
+      <h1 className="welcome-header">Welcome!</h1>
+      {home && <button className="home" onClick={() => goToHome()}><FaHome /></button>}
+      <div className="buttons login-buttons">
+        <button onClick={() => togglelogin(true)}>Admin</button>
+        <button onClick={() => togglelogin(false)}>Guest</button>
       </div>
-      {addDetails && <AddDetails initDB={db} app={app} />}
-      {getDetails && <GetDetails initDB={db} />}
-      {clear && <ClearDetails initDB={db} />}
+      <div className="main-content">
+        {isAdmin && <Admin db={db} app={app} />}
+        {isGuest && <Guest db={db} />}
+      </div>
     </div>
   );
 }
